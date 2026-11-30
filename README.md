@@ -1,58 +1,56 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# LinkHub
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+増えすぎたブックマークを、カテゴリーごとにまとめて管理するWebアプリです。
 
-## About Laravel
+🔗 **本番環境**: https://app-production-98527085.up.railway.app
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 課題・コンセプト
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Chromeのブックマークバーは登録できる数に限りがあり、ブックマークが増えすぎると表示しきれなくなります。LinkHubは、個別のリンクではなく「カテゴリーページ」だけをブックマークバーに登録することで、この問題を解決します。
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+1. LinkHub上でカテゴリーを作成し(例: 「料理」「技術記事」など)、リンクを登録する
+2. Chromeのブックマークバーには、LinkHubの各カテゴリーページのURLだけを登録する
+3. 普段は「Chromeブックマークバー → カテゴリーページ → リンク一覧」という流れで目的のページへアクセスする
 
-## Learning Laravel
+## 主な機能
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- ユーザー登録・ログイン・ログアウト(名前+パスワード)
+- カテゴリーの作成・編集・削除
+- カテゴリーに紐づくリンクの作成・編集・削除
+- カテゴリー/リンクは本人のみ閲覧・操作可能(他ユーザーのデータへはアクセス不可)
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 技術スタック
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- バックエンド: Laravel 13 (PHP 8.5)
+- フロントエンド: Inertia.js v3 + React 19 (TypeScript) + Tailwind CSS v4
+- DB: PostgreSQL
+- ローカル開発環境: Laravel Sail (Docker)
+- テスト: PHPUnit
+- デプロイ: Railway(Dockerビルド、GitHub連携による自動デプロイ)
+- CI: GitHub Actions(テスト・コードスタイルチェック)
 
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## ローカル開発
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+./vendor/bin/sail up -d
+./vendor/bin/sail artisan migrate
+./vendor/bin/sail npm install
+./vendor/bin/sail npm run dev
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+`http://localhost` でアクセスできます。
 
-## Contributing
+## テスト
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+./vendor/bin/sail artisan test
+```
 
-## Code of Conduct
+## ドキュメント
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+企画・要件定義・基本設計・データベース設計・実装タスクなどは [`docs/`](docs/) 配下にまとめています。
 
-## Security Vulnerabilities
+## 開発について
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+個人開発(ハッカソン)。
